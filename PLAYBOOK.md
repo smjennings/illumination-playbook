@@ -81,4 +81,4 @@ Insights are ranked by **active exploitation × reachability × blast radius**:
 
 ## First run
 
-`runs/2026-11-20/` holds the data behind the first published brief (a partial set: only the pulls that were saved to files), plus a hand-built 4-threat `watchlist.json` used to test the scripts.
+The repository ships with no run data: `runs/` is git-ignored, because every run holds real asset, account and finding data. Your first `/illumination-run` creates `runs/<YYYY-MM-DD>/`. With no earlier run folder to compare against, that first brief is the baseline, and the Correlator says so instead of writing a week-over-week diff.

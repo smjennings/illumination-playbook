@@ -21,7 +21,7 @@ It is a [Claude Code](https://claude.com/claude-code) playbook: four project age
 ## Requirements
 
 - Claude Code, with this folder as the project
-- The [Tenable Hexa MCP](https://github.com/tenable/hexa-mcp) server connected (Tenable VM, Tenable One / Exposure Management, Vulnerability Intelligence)
+- The [Tenable Hexa AI MCP](https://docs.tenable.com/vulnerability-management/Content/getting-started/hexa-AI-MCP.htm) server connected (Tenable VM, Tenable One / Exposure Management, Vulnerability Intelligence)
 - Web search enabled for the Threat Scout
 - Python 3.8+ (standard library only)
 
@@ -35,7 +35,7 @@ It is a [Claude Code](https://claude.com/claude-code) playbook: four project age
    claude
    ```
 
-2. Connect the [Tenable Hexa MCP](https://github.com/tenable/hexa-mcp) server to Claude Code, with access to Tenable VM, Tenable One and Vulnerability Intelligence. The agents call it as `mcp__tenable__*`, so register the server under the name `tenable`.
+2. Connect the [Tenable Hexa AI MCP](https://docs.tenable.com/vulnerability-management/Content/getting-started/hexa-AI-MCP.htm) server to Claude Code (setup steps are in that Tenable documentation page), with access to Tenable VM, Tenable One and Vulnerability Intelligence. The agents call it as `mcp__tenable__*`, so register the server under the name `tenable`.
 3. Check that `python3 --version` reports 3.8 or later. The scripts use only the standard library.
 
 ## Usage
@@ -70,6 +70,7 @@ Illumination reads data. It never changes Tenable configuration, scans or assets
 - **Anthropic:** all stages run in Claude Code, so the data they read is processed by Claude under your Claude Code / Anthropic account terms.
 - **Local disk:** everything is written to `runs/<date>/` on your machine.
 - **Optional publish:** the last step of `/illumination-run` publishes `brief.html` as a claude.ai Artifact, which is private to your account by default. Remove step 6 from `.claude/skills/illumination-run/SKILL.md` if you don't want this.
+- **Viewing a brief (Google Fonts):** the house template `illumination-brief.html`, and every `brief.html` built from it, loads the Archivo and IBM Plex fonts from Google Fonts (`fonts.googleapis.com` and `fonts.gstatic.com`). Opening a brief requests only the font files and sends none of the brief's content, but Google sees the viewer's IP address and browser details. To avoid this, delete the `<link rel="stylesheet" href="https://fonts.googleapis.com/…">` line in `illumination-brief.html`. The CSS already falls back to system fonts.
 
 The Python scripts make no network calls.
 
